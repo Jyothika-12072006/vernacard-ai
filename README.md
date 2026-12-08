@@ -90,7 +90,7 @@ python -m pytest -v
 ```
 82 tests cover text and TXT input, cleaning, empty/short/unclear input, transcription safety, concept grounding, flashcard and MCQ validation, malformed JSON, missing API keys, CSV and PDF export for every language, pronunciation fallback, flashcard navigation and answer visibility, and the Streamlit UI (via Streamlit's `AppTest`). Tests use a `FakeProvider` test double, so they need no API key and cost nothing. See `docs/test_results.txt` for the recorded run.
 
-## Limitations (honest)
+## Limitations 
 - **Live API calls to Gemini, Groq and gTTS were not verified by the developer environment that built this project** (those domains were blocked there). The SDK calls match the installed `google-genai` 3.8.0 signatures, and all logic around them is tested with a fake provider. Run one real lecture after adding your key.
 - Translation quality depends on Gemini. The app flags low-confidence or wrong-script text but cannot prove a translation is correct; a human should check flagged items.
 - The grounding check compares words, so a correct paraphrase may sometimes be flagged *Needs review* (safe direction: over-warning, not under-warning).
@@ -100,37 +100,6 @@ python -m pytest -v
 - Free-tier API limits apply.
 - In the browser, Indian scripts use the device's fonts plus Google Fonts. Modern Windows, Android, iOS and macOS all include them; a machine with no Indian-script fonts and no access to Google Fonts may show detached vowel signs. The PDF is unaffected because it embeds its own fonts.
 
-## Safe failure example
-Input: a recording where the lecturer's voice drops out for a few seconds.
-1. Whisper returns that segment with low confidence (`avg_logprob < -1.0`).
-2. `transcription.py` replaces it with `[unclear audio at 03:12]` — the guessed words are **not** used.
-3. `transcript_processor.py` warns: *"1 part(s) of the lecture were unclear..."*. If more than 30% of sentences are unclear, it **stops** and asks for a better recording.
-4. The prompt tells Gemini never to fill gaps; it lists them under *missing_or_unclear*.
-5. If Gemini still returns a concept like "polymorphism" that never appears in the lecture, `validators.py` **rejects** it and the UI lists it under *Rejected concepts*.
-6. A formula not found in the lecture is printed with **[VERIFY MANUALLY]**.
-
-## Deployment (Streamlit Community Cloud)
-1. Push the repo to GitHub (see below). Confirm `.env` is **not** in the repo.
-2. Go to https://share.streamlit.io → sign in with GitHub → **Create app**.
-3. Choose your repository, branch `main`, main file `app.py`.
-4. **Advanced settings** → Python version **3.12** → **Secrets**: paste the contents of `.streamlit/secrets.toml.example` with your real keys.
-5. Click **Deploy**. First build takes a few minutes.
-6. Test it: load the sample lecture → Generate → download CSV and PDF → take the quiz.
-7. To change keys later: App menu → Settings → Secrets.
-
-The app reads keys from environment variables first, then `st.secrets` (`utils/config.py`), so the same code works locally and in the cloud.
-
-## Publishing to GitHub
-```bat
-git init
-git add .
-git status        & REM check .env is NOT listed
-git commit -m "Vernacard AI: bilingual lecture study agent"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/vernacard-ai.git
-git push -u origin main
-```
-(Create the empty repo on github.com first, without a README.)
 
 ## Project structure
 ```
