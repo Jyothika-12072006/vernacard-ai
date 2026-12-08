@@ -1,0 +1,9 @@
+# Versions below are the exact ones the test suite was run with.
+streamlit==1.68.0
+google-genai==3.8.0
+reportlab==5.0.1
+uharfbuzz==0.57.0      # text shaping so Telugu/Hindi/Tamil letters join correctly in the PDF
+pandas==3.0.6
+python-dotenv==1.2.4
+gTTS==2.5.4
+requests==2.34.2

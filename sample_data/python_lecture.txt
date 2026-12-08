@@ -1,0 +1,17 @@
+Okay everyone, um, let's start today's lecture on Python lists and loops.
+
+So a list in Python is an ordered collection of items. You create a list using square brackets, for example marks = [78, 91, 65]. Lists are mutable, which means you can change the items after the list is created. For example marks[0] = 80 changes the first item.
+
+Uh, now the the important thing is indexing. Indexing starts at zero in Python. So the first element is at index 0, and the last element is at index len(marks) - 1. The function len gives the number of items in a list. If you try to access an index that does not exist, Python raises an IndexError.
+
+Next, slicing. Slicing gives you a part of a list using list[start:stop]. The start index is included but the stop index is excluded. So marks[0:2] gives the first two items.
+
+Now, you know, loops. A for loop repeats a block of code once for each item in a sequence. For example, for m in marks: print(m) prints every mark. Each repetition of the loop is called an iteration.
+
+The range function generates a sequence of numbers. range(start, stop, step) starts at start, goes up to but does not include stop, and increases by step. For example range(0, 10, 2) gives 0, 2, 4, 6 and 8. When the step is positive, the number of values is equal to ceil((stop - start) / step). So for range(0, 10, 2) that is ceil(10 / 2) which is 5 values.
+
+A while loop is different. A while loop keeps repeating as long as its condition is True. If the condition never becomes False you get an infinite loop, so you must update the loop variable inside the loop. [inaudible] and that is why we usually prefer a for loop when we know how many times to repeat.
+
+Hmm, finally, the break statement stops the loop immediately, and the continue statement skips the rest of the current iteration and moves to the next one.
+
+To summarise: lists store ordered, mutable data, indexing starts at zero, for loops iterate over sequences, range generates numbers, and while loops depend on a condition. Next class we will look at list comprehensions.
